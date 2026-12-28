@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pyrogram import Client
 
 API_ID = int(os.getenv("API_ID", "0"))
@@ -37,11 +37,7 @@ app = FastAPI(title="HI-SKR Streaming API", version="1.0.0", lifespan=lifespan)
 
 @app.get("/")
 async def root():
-    return {
-        "service": "HI-SKR Streaming API",
-        "status": "online",
-        "routes": ["/health", "/watch/{message_id}/{filename}", "/download/{message_id}/{filename}"],
-    }
+    return FileResponse("index.html")
 
 
 @app.get("/health")
@@ -58,7 +54,7 @@ async def health():
 def parse_range(value: str | None, size: int):
     if not value:
         return 0, size - 1, False
-    match = re.fullmatch(r"bytes=(\\d*)-(\\d*)", value.strip())
+    match = re.fullmatch(r"bytes=(\d*)-(\d*)", value.strip())
     if not match:
         raise HTTPException(416, "Invalid Range header", headers={"Content-Range": f"bytes */{size}"})
     first, last = match.groups()
