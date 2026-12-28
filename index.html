@@ -1,43 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SKR Updates</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b10"><title>SKR Stream</title>
 <style>
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #fafafa; color: #1a1a1a; }
-  main { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
-  header { margin-bottom: 1.5rem; }
-  .eyebrow { font-size: .875rem; color: #666; margin: 0 0 .25rem; }
-  h1 { font-size: 1.875rem; margin: 0 0 .25rem; }
-  .subtitle { font-size: .875rem; color: #666; margin: 0; }
-  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem; }
-  li { background: #fff; border: 1px solid #e5e5e5; border-radius: 8px; padding: 1rem; }
-  h2 { font-size: 1.25rem; margin: 0 0 .25rem; font-weight: 500; }
-  p { margin: 0; font-size: .875rem; color: #444; }
-</style>
-</head>
-<body>
-<main>
-  <header>
-    <p class="eyebrow">Product news</p>
-    <h1>SKR Updates</h1>
-    <p class="subtitle">Latest announcements and changes.</p>
-  </header>
-  <ul>
-    <li>
-      <h2>Welcome to SKR Updates</h2>
-      <p>This page lists product updates. Check back here for the latest news and announcements.</p>
-    </li>
-    <li>
-      <h2>First update published</h2>
-      <p>The updates page is live. New announcements will appear here over time.</p>
-    </li>
-    <li>
-      <h2>Feedback welcome</h2>
-      <p>Have an idea for a future update? Reach out and we will consider it for the next release.</p>
-    </li>
-  </ul>
-</main>
-</body>
-</html>
+:root{color-scheme:dark;--bg:#090b10;--panel:#121722;--line:#252d3b;--muted:#98a3b5;--text:#f5f7fb;--accent:#e11d48}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#25304a 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}header{height:68px;border-bottom:1px solid #202735;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1040px)/2))}.brand{font-weight:850;letter-spacing:1.5px;font-size:20px}.brand span{color:#fb4268}.status{color:#9ca8ba;font-size:12px}main{max-width:1040px;margin:38px auto;padding:0 20px}.intro{margin-bottom:22px}.eyebrow{color:#fb6483;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:2px}h1{font-size:clamp(27px,5vw,40px);line-height:1.1;margin:7px 0 8px}.sub{color:var(--muted);margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,.8fr);gap:20px}.player-card,.control-card{background:linear-gradient(145deg,#151c29,#10151e);border:1px solid var(--line);border-radius:16px;overflow:hidden}video{display:block;width:100%;aspect-ratio:16/9;background:#030407}.player-foot{padding:14px 17px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}.control-card{padding:20px}h2{font-size:17px;margin:0 0 17px}label{display:block;color:#c8d0dd;font-size:12px;font-weight:700;margin:14px 0 6px}input{width:100%;background:#090e17;border:1px solid #303b4d;border-radius:9px;color:white;padding:12px;font:inherit;outline:none}input:focus{border-color:#fb4268}.actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}button{border:0;border-radius:9px;padding:11px 15px;font:700 13px system-ui;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:#263144;color:#eef2f8}.help{font-size:12px;color:var(--muted);margin:15px 0 0}.message{font-size:12px;color:#fda4af;min-height:18px;margin-top:12px;overflow-wrap:anywhere}footer{text-align:center;color:#657185;font-size:12px;padding:32px 20px}@media(max-width:760px){main{margin:26px auto}.layout{grid-template-columns:1fr}.control-card{order:-1}header{height:60px}}
+</style></head><body><header><div class="brand">SKR<span> STREAM</span></div><div class="status">TELEGRAM HTTP STREAMING</div></header>
+<main><section class="intro"><div class="eyebrow">Watch anywhere</div><h1>Stream your media.</h1><p class="sub">Enter a Telegram message ID to play or download its video.</p></section>
+<div class="layout"><section class="player-card"><video id="player" controls playsinline preload="metadata"></video><div class="player-foot" id="nowPlaying">No media loaded. Add the message details to begin.</div></section>
+<section class="control-card"><h2>Open a stream</h2><form id="streamForm"><label for="messageId">Telegram message ID</label><input id="messageId" inputmode="numeric" placeholder="Example: 12345" required><label for="filename">File name</label><input id="filename" placeholder="Movie.mkv" value="video.mp4" required><div class="actions"><button class="primary" type="submit">Play video</button><button class="secondary" type="button" id="download">Download</button></div></form><p class="help">The message must exist in the Telegram source chat configured on the streaming server.</p><div class="message" id="message" role="status"></div></section></div></main>
+<footer>SKR STREAM · Use only media you have permission to access.</footer>
+<script>
+const form=document.getElementById('streamForm'),player=document.getElementById('player'),message=document.getElementById('message'),now=document.getElementById('nowPlaying');
+function streamUrl(mode){const id=document.getElementById('messageId').value.trim(),name=document.getElementById('filename').value.trim();if(!/^\d+$/.test(id)){message.textContent='Enter a valid numeric Telegram message ID.';return null}if(!name){message.textContent='Enter the file name.';return null}message.textContent='';return '/'+mode+'/'+encodeURIComponent(id)+'/'+name.split('/').map(encodeURIComponent).join('/')}
+form.addEventListener('submit',e=>{e.preventDefault();const url=streamUrl('watch');if(!url)return;player.src=url;player.load();now.textContent='Loading: '+document.getElementById('filename').value.trim();player.play().catch(()=>{});});
+document.getElementById('download').addEventListener('click',()=>{const url=streamUrl('download');if(!url)return;const a=document.createElement('a');a.href=url;a.download=document.getElementById('filename').value.trim();document.body.appendChild(a);a.click();a.remove();});
+player.addEventListener('error',()=>{message.textContent='Unable to play this file. Check the message ID, server configuration and Telegram access.'});
+</script></body></html>
